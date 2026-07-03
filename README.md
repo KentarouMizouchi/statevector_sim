@@ -51,8 +51,8 @@ make cpu       # デモ + ベンチ実行体 build/bench_cpu をビルド
 ### GPU 版(nvcc のある GPU マシンで)
 
 ```sh
-make gpu CUARCH=sm_80        # build/bench_gpu をビルド(CUARCH は GPU 世代に合わせる)
-make test-gpu CUARCH=sm_80   # GPU バックエンドで同じテストを実行(GPU 正当性チェック)
+make gpu CUARCH=sm_120        # build/bench_gpu をビルド(CUARCH は GPU 世代に合わせる)
+make test-gpu CUARCH=sm_120   # GPU バックエンドで同じテストを実行(GPU 正当性チェック)
 ./build/bench_gpu 28 20      # n=28 の大規模ベンチ
 ```
 
@@ -109,7 +109,7 @@ make test-gpu CUARCH=sm_80   # GPU バックエンドで同じテストを実行
 
 ## 検証
 
-- `make test`(この環境):Python の `test_statevector.py` 相当の全ケースに加え、
+- `make test`(CPU環境):Python の `test_statevector.py` 相当の全ケースに加え、
   汎用 k-qubit 経路 vs 疎特化 CX の全振幅一致、**疎特化 vs 汎用密パスの厳密一致**、
   複素 Hermitian Jacobi 固有値を検証(計 21 ケース / 379 チェック)。
 - `make test-gpu`(GPU 環境):同じテストを GPU バックエンドで実行。CPU 版と同じく
